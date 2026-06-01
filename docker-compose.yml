@@ -18,4 +18,10 @@ services:
       - FAKE_STREAMING=false
       # Interval for fake streaming keep-alive messages (default: 1.0)
       - FAKE_STREAMING_INTERVAL=1.0
+      # Proxy URL for outbound requests (HTTP, HTTPS, or SOCKS5)
+      # - PROXY_URL=
+      # Custom SSL certificate file path (e.g. for proxy TLS interception)
+      # - SSL_CERT_FILE=
+      # Enable safety score display in responses (default: false)
+      # - SAFETY_SCORE=false
     restart: unless-stopped

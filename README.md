@@ -78,8 +78,13 @@ API_KEY="your_secure_api_key_here" # REQUIRED: Set a strong key for security
 # CREDENTIALS_DIR="/app/credentials"                      # Option 3: Directory path (Default if GOOGLE_CREDENTIALS_JSON is unset, ensure volume mount in docker-compose)
 # ---
 
+# --- Proxy Settings ---
+# PROXY_URL=""                         # Unified proxy URL (HTTP, HTTPS, or SOCKS5)
+# SSL_CERT_FILE=""                     # Custom SSL certificate file path
+
 # --- Optional Settings ---
 # ROUNDROBIN="true"              # Enable round-robin for Service Accounts (Method 2 or 3)
+# SAFETY_SCORE="false"           # Enable safety score display in responses
 # FAKE_STREAMING="false"         # For debugging - simulate streaming
 # FAKE_STREAMING_INTERVAL="1.0"  # Interval for fake streaming keep-alives
 # GCP_PROJECT_ID="your-gcp-project-id" # Explicitly set GCP Project ID if needed
@@ -154,6 +159,9 @@ Managed in [`app/config.py`](app/config.py) and loaded from the environment:
 -   `ROUNDROBIN`: Optional. Set to `"true"` to enable round-robin selection among loaded Service Account credentials. (Default: `"false"`)
 -   `GCP_PROJECT_ID`: Optional. Explicitly set the Google Cloud Project ID. If not set, attempts to infer from credentials.
 -   `GCP_LOCATION`: Optional. Explicitly set the Google Cloud Location (region). If not set, attempts to infer or uses Vertex AI defaults.
+-   `PROXY_URL`: Optional. Unified proxy URL for outbound requests. Supports HTTP, HTTPS, and SOCKS5 proxies (e.g., `http://proxy:8080`, `socks5://proxy:1080`).
+-   `SSL_CERT_FILE`: Optional. Path to a custom SSL certificate file (e.g., for proxy TLS interception).
+-   `SAFETY_SCORE`: Optional. Set to `"true"` to include safety score information in responses. (Default: `"false"`)
 -   `FAKE_STREAMING`: Optional. Set to `"true"` to simulate streaming output for testing. (Default: `"false"`)
 -   `FAKE_STREAMING_INTERVAL`: Optional. Interval (seconds) for keep-alive messages during fake streaming. (Default: `1.0`)
 
